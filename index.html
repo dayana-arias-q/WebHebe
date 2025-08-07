@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="es" data-bs-theme="auto">
+  <head><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+    <meta name="generator" content="Hugo 0.122.0">
+    <link rel="shortcut icon" href="./assets/Logo.png">
+    <title>Quangie</title>
+
+    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/blog/">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+      .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+      }
+
+      @media (min-width: 768px) {
+        .bd-placeholder-img-lg {
+          font-size: 3.5rem;
+        }
+      }
+
+      .b-example-divider {
+        width: 100%;
+        height: 3rem;
+        background-color: rgba(0, 0, 0, .1);
+        border: solid rgba(0, 0, 0, .15);
+        border-width: 1px 0;
+        box-shadow: inset 0 .5em 1.5em rgba(0, 0, 0, .1), inset 0 .125em .5em rgba(0, 0, 0, .15);
+      }
+
+      .b-example-vr {
+        flex-shrink: 0;
+        width: 1.5rem;
+        height: 100vh;
+      }
+
+      .bi {
+        vertical-align: -.125em;
+        fill: currentColor;
+      }
+
+      .nav-scroller {
+        position: relative;
+        z-index: 2;
+        height: 2.75rem;
+        overflow-y: hidden;
+      }
+
+      .nav-scroller .nav {
+        display: flex;
+        flex-wrap: nowrap;
+        padding-bottom: 1rem;
+        margin-top: -1px;
+        overflow-x: auto;
+        text-align: center;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .btn-bd-primary {
+        --bd-violet-bg: #712cf9;
+        --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
+
+        --bs-btn-font-weight: 600;
+        --bs-btn-color: var(--bs-white);
+        --bs-btn-bg: var(--bd-violet-bg);
+        --bs-btn-border-color: var(--bd-violet-bg);
+        --bs-btn-hover-color: var(--bs-white);
+        --bs-btn-hover-bg: #6528e0;
+        --bs-btn-hover-border-color: #6528e0;
+        --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
+        --bs-btn-active-color: var(--bs-btn-hover-color);
+        --bs-btn-active-bg: #5a23c8;
+        --bs-btn-active-border-color: #5a23c8;
+      }
+
+      .bd-mode-toggle {
+        z-index: 1500;
+      }
+
+      .bd-mode-toggle .dropdown-menu .active .bi {
+        display: block !important;
+      }
+    </style>
+
+    
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol id="check2" viewBox="0 0 16 16">
+        <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
+      </symbol>
+      <symbol id="circle-half" viewBox="0 0 16 16">
+        <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"/>
+      </symbol>
+      <symbol id="moon-stars-fill" viewBox="0 0 16 16">
+        <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"/>
+      </symbol>
+      <symbol id="sun-fill" viewBox="0 0 16 16">
+        <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+      </symbol>
+    </svg>
+
+    
+<header data-bs-theme="dark">
+  <div class="collapse text-bg-dark" id="navbarHeader">
+    <div class="container">
+      <div class="row">
+        <div class="col-sm-8 col-md-7 py-4">
+          <h4>Nosotras</h4>
+          <p class="text-body-secondary">Somos un taller creativo donde diseñamos productos únicos y hechos con mucho cariño.</p>
+        </div>
+        <div class="col-sm-4 offset-md-1 py-4">
+          <h4>Contactos</h4>
+          <ul class="list-unstyled">
+            <li><a href="https://www.instagram.com/quangie.hogar/" class="text-white">Instagram</a></li>
+            <li><a href="https://wa.me/573233879983" class="text-white">Whatsapp</a></li>
+            <li><a href="https://mail.google.com/" class="text-white">quangie.hogar@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="navbar navbar-dark bg-dark shadow-sm">
+    <div class="container">
+      <a href="#" class="navbar-brand d-flex align-items-center">
+        <img src="./assets/Logotipo.png" alt="" style="height: auto; width: 80px;">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarHeader" aria-controls="navbarHeader" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="py-5 text-center container" style="padding-bottom: 16px;">
+    <div class="row py-lg-5">
+      <div class="col-lg-6 col-md-8 mx-auto">
+        <h1 class="fw-light">Bienvenid@s</h1>
+        <p class="lead text-body-secondary"> ¡Bienvenidos! Estamos trabajando en nuestra página y todavía no está completamente terminada, pero ya puedes echar un vistazo a algunas de las cositas que tenemos disponibles para ti. El próximo año traeremos más productos para que te antojes, y tomaremos tus encargos con más tiempo. ¡Esperamos que te gusten nuestras creaciones!</p>
+        <p>
+          <a href="#mititulo" class="btn btn-primary my-2">Bazar Navideño</a>
+          <a href="#detallitos" class="btn btn-secondary my-2">Detallitos</a>
+        </p>
+      </div>
+    </div>
+  </section>
+  
+
+
+  <div class="album py-5 bg-body-tertiary2">
+    <div class="container">
+      <h1 id="mititulo" class="titulo-estilizado">Bazar Navideño </h1>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+        <div class="col">
+          <div class="card shadow-sm">
+            <img src="./assets/IMG_5729.png" alt="Noel"class="bd-placeholder-img card-img-top" width="100%" height="400" style="object-fit: cover;"<rect width="100%" height="100%" fill="#55595c"/></img>
+            <div class="card-body">
+              <h3>Noel Colgante</h3>
+              <p class="card-text">$55.000 <br> <small class="text-body-secondary">Para decorar ventanles, espejos, sillas, lo que tu quieras. <br> Medidas: 65x30cm</small></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                  <a href="https://wa.me/573233879983?text=Buenos%20d%C3%ADas,%20estoy%20interesada%20en%20el%20Noel%20Colgante" 
+                 target="_blank">
+                <button type="button" class="btn btn-sm btn-outline-secondary">Enviar Mensaje</button>
+                </a>  
+                </div>
+                <small class="text-body-secondary">Disponible</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm">
+            <img src="./assets/IMG_5654.png" alt="Noel"class="bd-placeholder-img card-img-top" width="100%" height="400" style="object-fit: cover;"<rect width="100%" height="100%" fill="#55595c"/></img>
+            <div class="card-body">
+              <h3>Pendón Bordado</h3>
+              <p class="card-text">$75.000 <br> <small class="text-body-secondary">Para decorar tu espacio. <br> Medidas: 90x46cm</small></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                  <a href="https://wa.me/573233879983?text=Buenos%20d%C3%ADas,%20estoy%20interesada%20en%20el%20Pendon%20Bordado" 
+                 target="_blank">
+                <button type="button" class="btn btn-sm btn-outline-secondary">Enviar Mensaje</button>
+                </a>  
+                </div>
+                <small class="text-body-secondary">Disponible</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm">
+            <img src="./assets/IMG_5712.png" alt="Noel"class="bd-placeholder-img card-img-top" width="100%" height="400" style="object-fit: cover;"<rect width="100%" height="100%" fill="#55595c"/></img>
+            <div class="card-body">
+              <h3>Individuales x4</h3>
+              <p class="card-text">$45.000 <br> <small class="text-body-secondary">Para decorar un comedor de 4 puestos. <br> Medidas: 35x35cm</small></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                  <a href="https://wa.me/573233879983?text=Buenos%20d%C3%ADas,%20estoy%20interesada%20en%20los%20Individuales%20x4" 
+                 target="_blank">
+                <button type="button" class="btn btn-sm btn-outline-secondary">Enviar Mensaje</button>
+                </a>  
+                </div>
+                <small class="text-body-secondary">Disponible</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card shadow-sm">
+            <img src="./assets/IMG-20211106-WA0018.jpg" alt="Noel"class="bd-placeholder-img card-img-top" width="100%" height="400" style="object-fit: cover;"<rect width="100%" height="100%" fill="#55595c"/></img>
+            <div class="card-body">
+              <h3>Centro de mesa Flor</h3>
+              <p class="card-text">$25.000 <br> <small class="text-body-secondary">Para decorar las mesas de tu hogar. <br> Medidas: 35x35cm</small></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                  <a href="https://wa.me/573233879983?text=Buenos%20d%C3%ADas,%20estoy%20interesada%20en%20el%20Centro%20Mesa%20Flor" 
+                 target="_blank">
+                <button type="button" class="btn btn-sm btn-outline-secondary">Enviar Mensaje</button>
+                </a>  
+                </div>
+                <small class="text-body-secondary">Disponible</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm">
+            <img src="./assets/IMG_5254.png" alt="Noel"class="bd-placeholder-img card-img-top" width="100%" height="400" style="object-fit: cover;"<rect width="100%" height="100%" fill="#55595c"/></img>
+            <div class="card-body">
+              <h3>Individuales x6</h3>
+              <p class="card-text">$55.000 <br> <small class="text-body-secondary">Para el comedor un 6 puestos.<br> Medidas: 25x40cm</small></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                  <a href="https://wa.me/573233879983?text=Buenos%20d%C3%ADas,%20estoy%20interesada%20en%20los%20Individuales%20x6" 
+                 target="_blank">
+                <button type="button" class="btn btn-sm btn-outline-secondary">Enviar Mensaje</button>
+                </a>  
+                </div>
+                <small class="text-body-secondary">Disponible</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm">
+            <img src="./assets/IMG_5883.png" alt="Noel"class="bd-placeholder-img card-img-top" width="100%" height="400" style="object-fit: cover;"<rect width="100%" height="100%" fill="#55595c"/></img>
+            <div class="card-body">
+              <h3>Adorno Puerta Nieve</h3>
+              <p class="card-text">$55.000 <br> <small class="text-body-secondary">Para decorar la entrada del hogar. <br> </small></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                  <a href="https://wa.me/573233879983?text=Buenos%20d%C3%ADas,%20estoy%20interesada%20en%20el%20Adorno%20Puerta" 
+                 target="_blank">
+                <button type="button" class="btn btn-sm btn-outline-secondary">Enviar Mensaje</button>
+                </a>  
+                </div>
+                <small class="text-body-secondary">Agotado</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card shadow-sm">
+            <img src="./assets/IMG_5687.png" alt="Noel"class="bd-placeholder-img card-img-top" width="100%" height="400" style="object-fit: cover;"<rect width="100%" height="100%" fill="#55595c"/></img>
+            <div class="card-body">
+              <h3>Toallero Reno</h3>
+              <p class="card-text">$25.000 <br> <small class="text-body-secondary">Para la cocina o el baño.<br> Medidas: 25x40cm</small></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                  <a href="https://wa.me/573233879983?text=Buenos%20d%C3%ADas,%20estoy%20interesada%20en%20el%20Toallero%20Reno" 
+                 target="_blank">
+                <button type="button" class="btn btn-sm btn-outline-secondary">Enviar Mensaje</button>
+                </a>  
+                </div>
+                <small class="text-body-secondary">Disponible</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm">
+            <img src="./assets/IMG_5294.png" alt="Noel"class="bd-placeholder-img card-img-top" width="100%" height="400" style="object-fit: cover;"<rect width="100%" height="100%" fill="#55595c"/></img>
+            <div class="card-body">
+              <h3>Toallero Pingüino</h3>
+              <p class="card-text">$25.000 <br> <small class="text-body-secondary">Para la cocina o el baño. <br> Medidas: 25x40cm</small></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                  <a href="https://wa.me/573233879983?text=Buenos%20d%C3%ADas,%20estoy%20interesada%20en%20el%20Toallero%20Pinguino" 
+                 target="_blank">
+                <button type="button" class="btn btn-sm btn-outline-secondary">Enviar Mensaje</button>
+                </a>  
+                </div>
+                <small class="text-body-secondary">Agotado</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm">
+            <img src="./assets/IMG-20211106-WA0019.jpg" alt="Noel"class="bd-placeholder-img card-img-top" width="100%" height="400" style="object-fit: cover;"<rect width="100%" height="100%" fill="#55595c"/></img>
+            <div class="card-body">
+              <h3>Centro de mesa Regalo</h3>
+              <p class="card-text">$20.000 <br> <small class="text-body-secondary">Para decorar las mesas de tu hogar. <br> Medidas: 35x35cm</small></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                  <a href="https://wa.me/573233879983?text=Buenos%20d%C3%ADas,%20estoy%20interesada%20en%20el%20Noel%20Colgante" 
+                 target="_blank">
+                <button type="button" class="btn btn-sm btn-outline-secondary">Enviar Mensaje</button>
+                </a>  
+                </div>
+                <small class="text-body-secondary">Disponible</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm">
+            <img src="./assets/IMG_5258.png" alt="Noel"class="bd-placeholder-img card-img-top" width="100%" height="400" style="object-fit: cover;"<rect width="100%" height="100%" fill="#55595c"/></img>
+            <div class="card-body">
+              <h3>Pie de árbol</h3>
+              <p class="card-text">$55.000 <br> <small class="text-body-secondary">Para decorar tu árbol. <br> Medidas: 1.50m</small></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                  <a href="https://wa.me/573233879983?text=Buenos%20d%C3%ADas,%20estoy%20interesada%20en%20el%20Pie%20de%20arbol" 
+                 target="_blank">
+                <button type="button" class="btn btn-sm btn-outline-secondary">Enviar Mensaje</button>
+                </a>  
+                </div>
+                <small class="text-body-secondary">Disponible</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm">
+            <img src="./assets/IMG_1446.png" alt="Noel"class="bd-placeholder-img card-img-top" width="100%" height="400" style="object-fit: cover;"<rect width="100%" height="100%" fill="#55595c"/></img>
+            <div class="card-body">
+              <h3>Muñeco de Nieve</h3>
+              <p class="card-text">$65.000 <br> <small class="text-body-secondary">Para decorar tu espacio. <br> </small></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                  <a href="https://wa.me/573233879983?text=Buenos%20d%C3%ADas,%20estoy%20interesada%20en%20el%20Muñeco%20de%20Nieve" 
+                 target="_blank">
+                <button type="button" class="btn btn-sm btn-outline-secondary">Enviar Mensaje</button>
+                </a>  
+                </div>
+                <small class="text-body-secondary">Agotado</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm">
+            <img src="./assets/IMG-20211106-WA0005.jpg" alt="Noel"class="bd-placeholder-img card-img-top" width="100%" height="400" style="object-fit: cover;"<rect width="100%" height="100%" fill="#55595c"/></img>
+            <div class="card-body">
+              <h3>Cojín de Nieve</h3>
+              <p class="card-text">$45.000 <br> <small class="text-body-secondary">Para decorar un mueble o alcoba.<br> </small></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                  <a href="https://wa.me/573233879983?text=Buenos%20d%C3%ADas,%20estoy%20interesada%20en%20el%20Cojín%20de%20Nieve" 
+                 target="_blank">
+                <button type="button" class="btn btn-sm btn-outline-secondary">Enviar Mensaje</button>
+                </a>  
+                </div>
+                <small class="text-body-secondary">Disponible</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+
+
+        <div class="col-12">
+          
+        </div>
+      
+      </div>
+      <div class="col-12" style="padding-top: 16px;">
+        <div class="card shadow-sm">
+          <img src="./assets/IMG_1493.png" 
+               alt="Centro de mesa Regalo" 
+               class="bd-placeholder-img card-img-top" 
+               width="100%" 
+               height="400" 
+               style="object-fit: cover;">
+          <div class="card-body">
+            <h3>Cenefa</h3>
+            <p class="card-text">
+              $110.000 <br>
+              <small class="text-body-secondary">
+                Para decorar tu ventanal. <br>
+                Medidas: Amplia hasta 2.00m
+              </small>
+            </p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="btn-group">
+                <a href="https://wa.me/573233879983?text=Buenos%20d%C3%ADas,%20estoy%20interesada%20en%20la%20Cenefa" 
+                   target="_blank">
+                  <button type="button" class="btn btn-sm btn-outline-secondary">Enviar Mensaje</button>
+                </a>
+              </div>
+              <small class="text-body-secondary">Disponible</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="content-wrapper">
+    <!-- Imagen con botón -->
+    <div class="image-container">
+      <img src="./assets/1B374426-BB2E-49DC-B95C-128D2B5EF09B.jpg" alt="Imagen Ejemplo" class="responsive-image">
+      <div class="btn-group overlay-button">
+        <a href="https://wa.me/573233879983?text=Buenos%20d%C3%ADas,%20estoy%20interesada%20en%20los%20Adornos%20del%20árbol" target="_blank">
+          <button type="button" class="btn btn-sm btn-custom">Enviar Mensaje</button>
+        </a>
+      </div>
+    </div>
+  
+    <!-- Embed de Instagram -->
+    <div class="instagram-embed">
+      <iframe 
+        src="https://www.instagram.com/quangie.hogar/embed" 
+        class="responsive-iframe">
+      </iframe>
+    </div>
+  </div>
+
+  <div class="album py-5 bg-body-tertiary">
+    <div class="container">
+      <h1 id="detallitos" class="titulo-estilizado">Detallitos</h1>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+        <div class="col">
+          <div class="card shadow-sm">
+            <img src="./assets/cocina2.png" alt="Noel"class="bd-placeholder-img card-img-top" width="100%" height="400" style="object-fit: cover;"<rect width="100%" height="100%" fill="#55595c"/></img>
+            <div class="card-body">
+              <h3>Toallero</h3>
+              <p class="card-text">$25.000 <br> <small class="text-body-secondary">Para la cocina o el baño. <br> Medidas: 25x40cm</small></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                  <a href="https://wa.me/573233879983?text=Buenos%20d%C3%ADas,%20estoy%20interesada%20en%20el%20Toallero" 
+                 target="_blank">
+                <button type="button" class="btn btn-sm btn-outline-secondary">Enviar Mensaje</button>
+                </a>  
+                </div>
+                <small class="text-body-secondary">Disponible</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm">
+            <img src="./assets/cojin3.jpg" alt="Noel"class="bd-placeholder-img card-img-top" width="100%" height="400" style="object-fit: cover;"<rect width="100%" height="100%" fill="#55595c"/></img>
+            <div class="card-body">
+              <h3>Cojines en Patchwork #1</h3>
+              <p class="card-text">$135.000 <br> <small class="text-body-secondary">Para los muebles o alcoba.<br> Medidas: 50x50cm</small></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                  <a href="https://wa.me/573233879983?text=Buenos%20d%C3%ADas,%20estoy%20interesada%20en%20los%20Cojines%20#1" 
+                 target="_blank">
+                <button type="button" class="btn btn-sm btn-outline-secondary">Enviar Mensaje</button>
+                </a>  
+                </div>
+                <small class="text-body-secondary">Disponible</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm">
+            <img src="./assets/cojin2.jpg" alt="Noel"class="bd-placeholder-img card-img-top" width="100%" height="400" style="object-fit: cover;"<rect width="100%" height="100%" fill="#55595c"/></img>
+            <div class="card-body">
+              <h3>Cojines en Patchwork #2</h3>
+              <p class="card-text">$135.000 <br> <small class="text-body-secondary">Para los muebles o alcoba. <br> Medidas: 50x50cm</small></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                  <a href="https://wa.me/573233879983?text=Buenos%20d%C3%ADas,%20estoy%20interesada%20en%20los%20Cojines%20#2" 
+                 target="_blank">
+                <button type="button" class="btn btn-sm btn-outline-secondary">Enviar Mensaje</button>
+                </a>  
+                </div>
+                <small class="text-body-secondary">Disponible</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card shadow-sm">
+            <img src="./assets/IMG_9604.PNG" alt="Noel"class="bd-placeholder-img card-img-top" width="100%" height="400" style="object-fit: cover;"<rect width="100%" height="100%" fill="#55595c"/></img>
+            <div class="card-body">
+              <h3>Trup</h3>
+              <p class="card-text">$230.000 <br> <small class="text-body-secondary">Para la cama, inlcuye los 2 cojines y el pie de cama. <br> </small></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                  <a href="https://wa.me/573233879983?text=Buenos%20d%C3%ADas,%20estoy%20interesada%20en%20el%20Trup" 
+                 target="_blank">
+                <button type="button" class="btn btn-sm btn-outline-secondary">Enviar Mensaje</button>
+                </a>  
+                </div>
+                <small class="text-body-secondary">Disponible</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm">
+            <img src="./assets/cojin1.jpg" alt="Noel"class="bd-placeholder-img card-img-top" width="100%" height="400" style="object-fit: cover;"<rect width="100%" height="100%" fill="#55595c"/></img>
+            <div class="card-body">
+              <h3>Cojín</h3>
+              <p class="card-text">$55.000 <br> <small class="text-body-secondary">Para un mueble. <br> Medidas: 45x35cm</small></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                  <a href="https://wa.me/573233879983?text=Buenos%20d%C3%ADas,%20estoy%20interesada%20en%20el%20Cojín" 
+                 target="_blank">
+                <button type="button" class="btn btn-sm btn-outline-secondary">Enviar Mensaje</button>
+                </a>  
+                </div>
+                <small class="text-body-secondary">Disponible</small>
+              </div>
+            </div>
+          </div>
+        </div>
+  </div>
+
+</main>
+
+<footer class="custom-footer">
+  <div class="container text-center">
+    
+    <p class="footer-text">Creaciones de Ángela. <br>&copy;2024 Medellín, Colombia.<span id="currentYear"> <br></span>  </p>
+    <p class="footer-text">Página creada con ❤️ por <a href="https://www.instagram.com/by_daya__" target="_blank" class="footer-link">Daya</a>.</p>
+    <a href="#" class="footer-back-to-top">Volver al inicio</a>
+  </div>
+</footer>
+
